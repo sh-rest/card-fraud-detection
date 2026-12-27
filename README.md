@@ -1,17 +1,32 @@
-# Card Fraud Detection System
+# Real-Time Card Fraud Detection Engine
 
-Which card transactions are fraud, and can they be stopped as they happen without blocking good users?
+Which card payments are fraud, can they be stopped before they go through, and can an AI agent settle the borderline ones?
 
-**Status:** in development.
+**Status:** in development. The investigation and a first model are done; the rest is planned.
 
 ## Scope
-- **Investigate:** explore the IEEE-CIS fraud dataset (about 590k transactions) in SQL.
-- **Detect:** rules for card testing, rapid repeat use, unusual amounts, new or shared devices and mismatched details, plus a machine learning model. Both are tested on later transactions than they were built on.
-- **Prevent:** an API that returns allow, review or block with reasons.
-- **Challenge:** for each rule, how a fraudster could get around it.
+| Part | What it does | Status |
+|---|---|---|
+| Investigate | Explore the IEEE-CIS fraud data (about 590k payments) in SQL and turn patterns into explainable rules | Done, code to be published |
+| Model | Gradient boosting, trained on earlier payments and tested on later ones | First version, code to be published |
+| Decide | An API that answers block, review or allow, with reasons | Planned |
+| Attack | Change fraudster behaviour to get around the rules and measure what is still caught | Planned |
+| Investigator agent | A Claude agent that looks into borderline payments and reports its evidence | Planned |
+| Benchmark | The agent against Jev, a decision model, on accuracy, speed and cost | Planned |
+
+## First results
+Trained on months 1 to 4, scored on month 5 (3.4% of payments are fraud). Month 6 is held back for the final test.
+
+| Share of payments flagged | Fraud caught | Flags that are fraud |
+|---|---|---|
+| 1% | 27% | 92% |
+| 3.5% | 58% | 56% |
+| 10% | 78% | 27% |
+
+These flatter a live system: the data appears to mark a customer's later payments as fraud once one is reported, and it includes columns already engineered by the data provider.
 
 ## Stack
-Python, SQL (DuckDB), LightGBM, FastAPI, Redis
+Python, SQL (DuckDB), scikit-learn, FastAPI, Redis
 
 ## Data
 [IEEE-CIS Fraud Detection](https://www.kaggle.com/c/ieee-fraud-detection). The data is not included in this repo.
